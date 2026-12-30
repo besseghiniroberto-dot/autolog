@@ -1,0 +1,48 @@
+AUTOLOG 2.1 — Registro auto e moto
+
+1. PRIMA INSTALLAZIONE O AGGIORNAMENTO
+- Prima di aggiornare AutoLog, scarica un backup completo dalla versione che già utilizzi.
+- Estrai tutti i file dello ZIP in una nuova cartella. Per una prova su PC, apri index.html con Chrome/Edge. Su Android e per installare la PWA occorre un sito HTTPS (esempio GitHub Pages).
+- Se hai già dati: in Importa / Backup usa Ripristina backup per ripristinare il tuo backup precedente. Poi, se disponibile, usa Importa e integra backup con il file storico privato: aggiunge le registrazioni e non sostituisce quelle esistenti.
+- Se non hai dati precedenti: puoi ripristinare direttamente il file AutoLog-archivio-storico-privato-v2.1.json. Contiene i dati recuperati e i link privati alle cartelle esistenti. Non pubblicarlo su GitHub.
+- I dati privati non sono inclusi nello ZIP. Pubblica solo i file del programma. Su un indirizzo già utilizzato conserva il backup prima di aggiornare.
+
+2. UTILIZZO RAPIDO
+- Nuovo intervento: veicolo, categoria, descrizione, data, km e costo (anche ignoto o stimato). I campi di ricambi, controlli, fattura, scadenze e dati tecnici sono espandibili. Puoi registrare informazioni incomplete, oppure importare Markdown/JSON da ChatGPT e verificare i campi.
+- Veicoli: categoria Auto/Moto/Altro, stato, anagrafica, dati tecnici, acquisto e vendita, link alla cartella Drive preesistente. Lo stato di veicoli storici resta "Da verificare" finché confermato.
+- Scadenze: bollo, assicurazione, revisione, tagliando, vignetta, garanzia, addebito automatico, data o km, promemoria e ricorrenze. Registra il pagamento effettivo con ricevuta o collegando una spesa già presente, per non duplicarla. La spesa prevista non entra nei totali.
+- Registra una lettura km in qualsiasi momento. Consumi, pneumatici, trasmissione moto, catena, freni e sospensioni sono facoltativi. Costi e statistiche per veicolo/anno, CSV e dossier di manutenzione stampabile.
+- Il parser locale non è OCR generico: è sperimentale, ottimizzato per il documento Rivauto. Foto/PDF possono essere allegati o indicati tramite link; usa il tuo convertitore e ChatGPT per estrarre i dati. Controlla i valori prima di salvare.
+- La cartella già esistente su Drive e i file originali vengono collegati tramite URL; AutoLog non li sposta, rinomina, cancella o modifica. I link non garantiscono accesso offline: dipendono dai permessi e dalla disponibilità del file originale.
+- L'importazione storica da Excel mantiene date/km/costi come riportati, salvo spese del precedente proprietario che non vengono conteggiate come spesa personale. Le scadenze storiche sono note, non promemoria attivi; la fonte non è una fattura originale. Verifica valori anomali e stati attuali. Il file Finanziamenti.xlsx non è stato importato.
+
+3. ARCHIVIO LOCALE, INTEGRITA', BACKUP
+- IndexedDB nel browser, separato per indirizzo/browser/dispositivo. Cancellare i dati del browser può cancellare i dati locali. Gli allegati caricati rimangono disponibili localmente; i link Drive esterni non includono il contenuto originale.
+- Scarica backup: JSON completo e portabile, con gli allegati incorporati e un'impronta SHA-256 dell'archivio. La verifica del backup e degli allegati avviene prima del ripristino; il backup V1/V2 senza impronta dell'intero archivio resta compatibile, con controllo delle impronte degli allegati disponibili.
+- Per ripristinare serve un browser con WebCrypto (HTTPS/localhost o apertura locale sicura supportata da Chrome/Edge). Prima di sostituire un archivio non vuoto AutoLog scarica una copia locale dell'archivio attuale.
+- I backup JSON non sono cifrati da AutoLog: conservali privatamente. Non condividere o pubblicare i file JSON. L'app non invia dati a servizi AI in automatico. Gli allegati sono limitati a 20 MB ciascuno; per archivi molto grandi contano memoria e quota del browser. Conservare un link al documento originale è spesso preferibile.
+- Integra archivio: importa nuovi veicoli e voci senza sovrascrivere quelle già esistenti; le corrispondenze per ID, fattura o dati esatti vengono saltate. Se uno stesso intervento ha dati diversi, verifica a mano.
+
+4. GOOGLE DRIVE (FACOLTATIVO)
+Il collegamento non è ancora configurato. Non è stato creato alcun file o cartella nel tuo Drive durante la preparazione del programma.
+A. Per i salvataggi manuali non serve OAuth: scarica il backup JSON completo e caricalo nella tua cartella Drive.
+B. Per sincronizzazione e backup automatici: pubblica i file del programma su HTTPS; in Google Cloud abilita Drive API e Calendar API, configura OAuth e crea un Client ID di tipo applicazione web. Aggiungi l'origine esatta (es. https://tuonome.github.io senza percorso) e aggiungi il tuo account se l'app è in test. Inserisci il Client ID in AutoLog > Importa / Backup > Configura Google. NON inserire client secret. Usa lo stesso progetto/client ID e account sui dispositivi.
+C. Connetti Drive e poi Sincronizza. Dopo conferma viene creata una cartella AutoLog visibile in Il mio Drive, con Database, Documenti e Backup. Se una cartella AutoLog è già presente ma non creata dall'app non viene usata o modificata. Il permesso drive.file limita l'accesso ai file creati/autorizzati per l'app; non accede genericamente alle tue cartelle storiche.
+D. I documenti caricati vengono archiviati come file separati in Documenti, deduplicati per SHA-256. Database contiene snapshot immutabili leggeri, con riferimenti agli allegati. Per impostazione automatica, al massimo una copia giornaliera dei metadati in Backup, a programma aperto e con sessione Google attiva. Le versioni e i documenti non vengono eliminati automaticamente. NON cancellare Documenti: gli snapshot cloud fanno riferimento a questi file.
+E. Backup completo su Drive: crea una copia JSON portabile e verificata che contiene tutti gli allegati locali, indipendente dai file Documenti. È consigliato periodicamente e prima di operazioni importanti. Le copie giornaliere leggere non sono indipendenti dagli allegati.
+F. La sincronizzazione controlla le versioni: se il dispositivo è aggiornato, invia nuove modifiche; se è pulito e un altro dispositivo ha aggiornato, riceve la versione più recente. Nessuna sovrascrittura automatica in caso di divergenza; scarica una copia prima di sostituire. In caso di conflitto tra versioni concorrenti, scarica le copie da Ripristina versione Drive, integrale localmente con controllo umano e usa Risolvi conflitto solo quando sei sicuro: pubblica il database locale come nuovo riferimento, mantenendo le vecchie versioni.
+G. Il caricamento usa trasferimento ripristinabile a blocchi; se la sessione scade, riprova la sincronizzazione. Impronte dei file verificati prima di ripristinare. La connessione non lavora in background quando l'app è chiusa, e necessita di nuova autorizzazione alla scadenza del token. Il controllo automatico avviene ogni 60 secondi e dopo i salvataggi.
+H. Se avevi già attivato il cloud V2.0 nascosto (appDataFolder), seleziona Importa vecchio cloud V2 per scaricare una copia verificata, poi integra o ripristina. Non cancella la precedente area cloud.
+
+5. CALENDARIO
+- In Scadenze esporta ICS per le scadenze con data esatta. Non viene inventato il giorno per scadenze con solo mese/anno. I calendari possono interpretare gli avvisi ICS in modo diverso; non importarlo ripetutamente per evitare doppioni.
+- Con OAuth Google Calendar usa Sincronizza calendario per creare/aggiornare eventi in un calendario secondario dell'app; richiede autorizzazione esplicita, anche se Drive è già collegato. Avvisi Google oltre 28 giorni possono essere ridotti a 28 giorni. Gli eventi conclusi non vengono cancellati automaticamente. Gli avvisi a km dipendono dalle letture in app. Nessuna condivisione automatica del calendario.
+
+6. VERIFICHE E LIMITI
+Test software locali: importazione storica, compatibilità V1/V2, duplicati, impronte, separazione allegati e ricostruzione byte per byte, trasferimento ripristinabile simulato. Il collegamento a un vero account Google e la UI su PC/telefono devono essere provati dopo configurazione.
+
+RIFERIMENTI TECNICI
+Google Identity Services: https://developers.google.com/identity/oauth2/web/guides/use-token-model
+Drive file scope: https://developers.google.com/workspace/drive/api/guides/api-specific-auth
+Upload ripristinabile: https://developers.google.com/workspace/drive/api/guides/manage-uploads
+Calendar scopes: https://developers.google.com/workspace/calendar/api/auth
