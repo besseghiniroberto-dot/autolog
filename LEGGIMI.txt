@@ -1,11 +1,27 @@
-AUTOLOG 2.1 — Registro auto e moto
+AUTOLOG 2.3 — Registro auto e moto
 
 1. PRIMA INSTALLAZIONE O AGGIORNAMENTO
 - Prima di aggiornare AutoLog, scarica un backup completo dalla versione che già utilizzi.
 - Estrai tutti i file dello ZIP in una nuova cartella. Per una prova su PC, apri index.html con Chrome/Edge. Su Android e per installare la PWA occorre un sito HTTPS (esempio GitHub Pages).
-- Se hai già dati: in Importa / Backup usa Ripristina backup per ripristinare il tuo backup precedente. Poi, se disponibile, usa Importa e integra backup con il file storico privato: aggiunge le registrazioni e non sostituisce quelle esistenti.
+- Se stai aggiornando il sito sullo stesso indirizzo e browser, NON ripristinare il backup: il database IndexedDB resta lo stesso. Usa Ripristina backup solo se stai trasferendo i dati oppure devi recuperare un archivio perso.
 - Se non hai dati precedenti: puoi ripristinare direttamente il file AutoLog-archivio-storico-privato-v2.1.json. Contiene i dati recuperati e i link privati alle cartelle esistenti. Non pubblicarlo su GitHub.
 - I dati privati non sono inclusi nello ZIP. Pubblica solo i file del programma. Su un indirizzo già utilizzato conserva il backup prima di aggiornare.
+
+NOVITÀ 2.3 — DOCUMENTI E RICONCILIAZIONE
+- Apri un intervento già registrato e premi Aggiungi documento, oppure usa Importa documento dal riepilogo. Puoi scegliere uno o più originali PDF/foto e un singolo testo/Markdown/JSON convertito, oppure incollare il testo/JSON.
+- AutoLog confronta veicolo, impronta del file, numero fattura, data (anche solo mese), km, importo, descrizione e officina. Le corrispondenze sono suggerimenti, non certezze. Se nessuna è evidente, scegli manualmente fra gli interventi del veicolo. Se l'originale è già associato a un altro veicolo, correggi l'assegnazione; non verrà duplicato.
+- Confronta e associa: seleziona i dati da aggiornare. I campi mancanti ordinari sono preselezionati, le differenze no. Le scadenze e le spese dei precedenti proprietari richiedono una scelta esplicita. Le note nuove si aggiungono; selezionare una lista di ricambi o controlli la sostituisce, controllala prima.
+- Il documento originale viene allegato all'intervento esistente; l'ID e i legami a scadenze/pagamenti rimangono invariati. Il file identico anche rinominato non viene allegato di nuovo o creato come spesa distinta.
+- Seleziona la conferma di verifica soltanto dopo aver confrontato i dati con il PDF o la foto. Fonte: Non documentato (senza originale, anche se c'è un Markdown), Da verificare (originale presente ma non confermato), Verificato (conferma manuale). In Interventi puoi filtrare per stato dei documenti. La verifica non è automatica e non attesta l'autenticità del documento.
+- Il lettore locale non esegue OCR di PDF/foto: usa il convertitore Markdown o ChatGPT con le istruzioni copiabili. Se i dati estratti differiscono molto, usa la selezione manuale. Un file di testo convertito non è l'originale. I link Drive esterni non vengono letti automaticamente.
+- Il backup mantiene formato e database della 2.2: non è necessaria alcuna migrazione o reimportazione. Scaricalo prima di pubblicare i sei file dello ZIP.
+- Test di logica eseguiti su copia dell'archivio 2.2 (46 interventi, 5 veicoli, 4 copertine), associazione, confronto, annullamento, duplicati esatti, file rinominati, candidati, verifica e integrità del backup. La UI sul Pixel e il collegamento Drive reale devono ancora essere provati.
+
+NOVITÀ 2.2
+- Riepilogo Garage con foto di copertina per ogni auto o moto. In Veicoli, premi Aggiungi foto o Cambia foto e scegli una foto dalla galleria o dal PC. Verifica l’anteprima e conferma Salva foto.
+- Il programma genera una copia JPEG ridimensionata a massimo 1400 pixel sul lato maggiore, senza incorporare i metadati EXIF della foto originale. La copia entra nel backup e nella sincronizzazione Drive; l’originale non viene modificato.
+- Le foto sono facoltative: puoi cambiarle o rimuoverle (le copie storiche restano nei backup).
+- Per aggiornare un sito GitHub Pages già attivo, carica i sei file dello ZIP (non il backup JSON), conferma il commit e aggiorna la pagina. La versione 2.3 è indicata accanto al nome AutoLog. I dati locali restano nello stesso database se utilizzi lo stesso indirizzo e browser; prima fai un backup.
 
 2. UTILIZZO RAPIDO
 - Nuovo intervento: veicolo, categoria, descrizione, data, km e costo (anche ignoto o stimato). I campi di ricambi, controlli, fattura, scadenze e dati tecnici sono espandibili. Puoi registrare informazioni incomplete, oppure importare Markdown/JSON da ChatGPT e verificare i campi.
